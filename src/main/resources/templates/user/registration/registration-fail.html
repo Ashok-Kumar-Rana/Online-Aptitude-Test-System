@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Registration Failed</title>
+	<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+	<div class="container py-5">
+		<div class="card mx-auto shadow" style="max-width: 600px;">
+			<div class="card-body text-center">
+				<h2 class="text-danger mb-3">
+					Registration Failed
+				</h2>
+				<p class="fs-5">
+					This email is already registered.
+				</p>
+				<p class="text-muted">
+					Please use another email address and try again.
+				</p>
+				<a href="/register" class="btn btn-primary">
+					Register Again
+				</a>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

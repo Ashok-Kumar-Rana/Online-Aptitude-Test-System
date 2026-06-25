@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<title>Manager Dashboard</title>
+
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+	<style>
+		body {
+
+			background: linear-gradient(135deg,#eef2ff,#f8fafc);
+
+			min-height:100vh;
+
+			font-family:'Segoe UI',sans-serif;
+
+			padding-top:90px;
+
+		}
+
+
+
+
+
+		.navbar {
+
+			padding:18px 35px;
+
+			position:fixed;
+
+			top:0;
+
+			left:0;
+
+			width:100%;
+
+			z-index:1000;
+
+			animation:slideDown 0.7s ease;
+
+			box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+		}
+
+
+
+
+
+		.manager-info {
+
+
+			color: white;
+
+			line-height: 25px;
+
+			font-size: 15px;
+
+
+		}
+
+
+
+
+
+		.panel-title {
+
+
+			color: white;
+
+			font-size: 24px;
+
+			font-weight: 700;
+
+
+		}
+
+
+
+
+
+		.box {
+
+
+			background: rgba(255, 255, 255, 0.85);
+
+
+			backdrop-filter: blur(12px);
+
+
+			border-radius: 20px;
+
+
+			padding: 25px;
+
+
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+
+			animation: fadeUp 0.8s ease;
+
+
+			transition: 0.3s;
+
+
+		}
+
+
+
+
+		.box:hover {
+
+
+			transform: translateY(-5px);
+
+
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+
+
+		}
+
+
+
+
+
+		.form-control {
+
+
+			border-radius: 12px;
+
+
+			padding: 12px;
+
+
+		}
+
+
+
+
+
+		.btn {
+
+
+			border-radius: 25px;
+
+
+			font-weight: 600;
+
+
+			transition: 0.3s;
+
+
+		}
+
+
+
+
+
+		.btn:hover {
+
+
+			transform: translateY(-3px);
+
+
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+
+		}
+
+
+
+
+
+		.table {
+
+
+			border-radius: 15px;
+
+
+			overflow: hidden;
+
+
+		}
+
+
+
+
+
+		.table tbody tr {
+
+
+			transition: 0.3s;
+
+
+		}
+
+
+
+
+
+		.table tbody tr:hover {
+
+
+			background: #eef2ff;
+
+
+			transform: scale(1.01);
+
+
+		}
+
+
+
+
+
+		h4 {
+
+
+			font-weight: 700;
+
+			color: #1e293b;
+
+
+		}
+
+
+
+
+
+		.alert {
+
+
+			border-radius: 15px;
+
+
+		}
+
+
+
+
+
+		@keyframes fadeUp {
+
+
+			from {
+
+
+				opacity: 0;
+
+
+				transform: translateY(50px);
+
+
+			}
+
+
+			to {
+
+
+				opacity: 1;
+
+
+				transform: translateY(0);
+
+
+			}
+
+
+		}
+
+
+
+
+
+		@keyframes slideDown {
+
+
+			from {
+
+
+				opacity: 0;
+
+
+				transform: translateY(-50px);
+
+
+			}
+
+
+			to {
+
+
+				opacity: 1;
+
+
+				transform: translateY(0);
+
+
+			}
+
+
+		}
+	</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+	<nav class="navbar bg-dark d-flex justify-content-between">
+
+
+
+		<div class="manager-info">
+
+
+			<div>
+
+				Name :
+
+				<b th:text="${manager.name}"></b>
+
+			</div>
+
+
+
+			<div>
+
+				Manager ID :
+
+				<b th:text="${manager.managerId}"></b>
+
+			</div>
+
+
+		</div>
+
+
+
+
+
+		<div class="panel-title">
+
+			Online Test Manager Panel
+
+		</div>
+
+
+
+
+		<a th:href="@{/login}" class="btn btn-danger">
+
+
+			Logout
+
+
+		</a>
+
+
+
+	</nav>
+
+
+
+
+
+
+
+	<div class="container mt-5">
+
+
+
+
+
+		<div class="box">
+
+
+
+			<h4>
+
+				Search Student Result
+
+			</h4>
+
+
+
+			<hr>
+
+
+
+
+			<form th:action="@{/manager-dashboard/search-student}" method="post">
+
+
+
+				<div class="row">
+
+
+					<div class="col-md-10">
+
+
+						<input type="text" name="studentId" class="form-control" placeholder="Enter Student ID"
+							required>
+
+
+					</div>
+
+
+
+
+					<div class="col-md-2">
+
+
+						<button class="btn btn-primary w-100">
+
+
+							Search
+
+
+						</button>
+
+
+					</div>
+
+
+				</div>
+
+
+			</form>
+
+
+
+
+
+			<p class="text-danger mt-3" th:text="${msg}"></p>
+
+
+
+
+		</div>
+
+
+
+
+
+
+
+
+
+		<div class="box mt-4" th:if="${student != null}">
+
+
+
+			<h4>
+
+				Student Report
+
+			</h4>
+
+
+			<hr>
+
+
+
+
+
+			<div class="row">
+
+
+
+				<div class="col-md-4">
+
+
+					<b>Student ID</b>
+
+					<br>
+
+					<span th:text="${student.id}"></span>
+
+
+				</div>
+
+
+
+
+
+				<div class="col-md-4">
+
+
+					<b>Name</b>
+
+					<br>
+
+
+					<span th:text="${student.firstName}"></span>
+
+					<span th:text="${student.lastName}"></span>
+
+
+				</div>
+
+
+
+
+
+				<div class="col-md-4">
+
+
+					<b>Email</b>
+
+					<br>
+
+
+					<span th:text="${student.email}"></span>
+
+
+				</div>
+
+
+
+			</div>
+
+
+
+
+
+
+
+			<br>
+
+
+
+
+
+			<div class="row">
+
+
+
+				<div class="col-md-4">
+
+
+					<b>Mobile</b>
+
+					<br>
+
+
+					<span th:text="${student.mobileNumber}"></span>
+
+
+				</div>
+
+
+
+
+
+				<div class="col-md-4">
+
+
+					<b>DOB</b>
+
+					<br>
+
+
+					<span th:text="${student.dob}"></span>
+
+
+				</div>
+
+
+
+			</div>
+
+
+
+
+
+
+			<hr>
+
+
+
+
+			<h5>
+
+				Test Result
+
+			</h5>
+
+
+
+
+
+			<table class="table table-bordered table-striped mt-3">
+
+
+
+				<thead class="table-dark">
+
+
+					<tr>
+
+
+						<th>Test-Level</th>
+
+						<th>Total Questions</th>
+
+						<th>Correct</th>
+
+						<th>Incorrect</th>
+
+						<th>Score</th>
+
+						<th>Percentage</th>
+
+
+					</tr>
+
+
+				</thead>
+
+
+
+
+
+				<tbody>
+
+
+					<tr th:each="r:${results}">
+
+
+						<td th:text="${r.level}"></td>
+
+
+						<td th:text="${r.totalQuestion}"></td>
+
+
+						<td th:text="${r.correctAnswer}"></td>
+
+
+						<td th:text="${r.wrongAnswer}"></td>
+
+
+						<td th:text="${r.score}"></td>
+
+
+						<td th:text="${r.percentage+'%'}"></td>
+
+
+					</tr>
+
+
+				</tbody>
+
+
+
+			</table>
+
+
+
+
+		</div>
+
+
+
+
+
+	</div>
+
+
+
+</body>
+
+
+</html>
